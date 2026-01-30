@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Hoàng Phúc | Backend Developer (PHP)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <style>
+        :root {
+            --primary: #0066FF; 
+            --primary-hover: #0052cc;
+            --bg-light: #F8FAFC;
+            --white: #ffffff;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --shadow: 0 10px 30px rgba(0, 102, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--white); color: var(--text-dark); overflow-x: hidden; }
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* Navigation */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%; position: fixed; width: 100%; top: 0;
+            background: transparent; transition: 0.4s; z-index: 1000;
+        }
+        nav.sticky {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 8%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        nav ul { display: flex; gap: 30px; }
+        nav ul a { color: var(--text-dark); font-weight: 600; }
+        nav ul a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; align-items: center; justify-content: space-between;
+            padding: 0 8%; background: radial-gradient(circle at top right, #eef5ff, #ffffff);
+        }
+        .hero-text { flex: 1; }
+        .hero-text span { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.2; margin: 20px 0; }
+        .hero-text p { color: var(--text-gray); font-size: 1.1rem; max-width: 500px; margin-bottom: 30px; }
+        
+        .btn-group { display: flex; gap: 15px; }
+        .btn { padding: 12px 28px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; display: inline-block; border: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,102,255,0.2); }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        .hero-img img { width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 10px solid var(--white); box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Section General */
+        section { padding: 100px 8%; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2rem; margin-bottom: 10px; }
+        .bar { width: 60px; height: 4px; background: var(--primary); margin: 0 auto; border-radius: 2px; }
+
+        /* Grid System */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { padding: 40px; background: var(--white); border-radius: 20px; border: 1px solid #f0f0f0; transition: 0.4s; }
+        .card:hover { border-color: var(--primary); transform: translateY(-10px); box-shadow: var(--shadow); }
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+
+        /* Projects */
+        .project-card { border-radius: 15px; overflow: hidden; background: var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.4s; }
+        .project-card:hover { transform: scale(1.03); }
+        .project-img { height: 200px; background: var(--primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; font-weight: bold; }
+        .project-info { padding: 25px; }
+        .tags { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+        .tag { font-size: 0.7rem; padding: 4px 12px; background: #e0edff; color: var(--primary); border-radius: 20px; font-weight: 600; }
+
+        footer { background: #050a15; color: white; padding: 80px 8% 30px; }
+        .footer-copy { text-align: center; padding-top: 30px; border-top: 1px solid #1e293b; color: #64748b; margin-top: 50px; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 120px; height: auto; padding-bottom: 50px; }
+            nav ul { display: none; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-img img { width: 280px; height: 280px; margin-bottom: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">Phuc.Dev</a>
+        <ul>
+            <li><a href="#about">Về Tôi</a></li>
+            <li><a href="#services">Kỹ Năng</a></li>
+            <li><a href="#projects">Dự Án</a></li>
+            <li><a href="#contact">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-text">
+            <span class="reveal">Xin chào thế giới!</span>
+            <h1 class="reveal">Tôi là <br><span id="typed" style="color: var(--primary);"></span></h1>
+            <p class="reveal">Chào bạn! Tôi là một lập trình viên đam mê Backend với PHP. Tôi tập trung vào việc xây dựng hệ thống ổn định, bảo mật và hiệu năng cao.</p>
+            
+            <div class="btn-group reveal">
+                <a href="#projects" class="btn btn-primary">Xem Dự Án</a>
+                <a href="#contact" class="btn btn-outline">Liên Hệ</a>
+            </div>
+        </div>
+
+        <div class="hero-img reveal">
+            <img src="./z7349638581143_1d00da36b95f1e90b2e025cbbab218a8.jpg" alt="Trần Hoàng Phúc">
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title reveal">
+            <h2>Kỹ Năng Chuyên Môn</h2>
+            <div class="bar"></div>
+        </div>
+        <div class="grid">
+            <div class="card reveal">
+                <i class="fab fa-php"></i>
+                <h3>PHP Development</h3>
+                <p>Xây dựng logic hệ thống, quản lý Session/Cookie và bảo mật phía máy chủ cho Web Application.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-database"></i>
+                <h3>Database Design</h3>
+                <p>Thiết kế cấu trúc MySQL tối ưu, xử lý truy vấn dữ liệu lớn và đảm bảo tính toàn vẹn dữ liệu.</p>
+            </div>
+            <div class="card reveal">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Mobile App (Java)</h3>
+                <p>Phát triển ứng dụng Android với Java và XML, tích hợp API Backend cho mobile.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" style="background: var(--bg-light);">
+        <div class="section-title reveal">
+            <h2>Dự Án Cá Nhân</h2>
+            <div class="bar"></div>
+        </div>
+        <div class="grid">
+            <div class="project-card reveal">
+                <div class="project-img">Say Hi Coffee</div>
+                <div class="project-info">
+                    <h3>Say Hi Coffee App</h3>
+                    <p>App quản lý và đặt thức uống cho cửa hàng cà phê.</p>
+                    <div class="tags">
+                        <span class="tag">Android Studio</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card reveal">
+                <div class="project-img">PHP Web Security</div>
+                <div class="project-info">
+                    <h3>Backend Security System</h3>
+                    <p>Xây dựng hệ thống đăng nhập bảo mật trung bình chống SQL Injection.</p>
+                    <div class="tags">
+                        <span class="tag">PHP</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">Security</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card reveal">
+                <div class="project-img">Mini Game C#</div>
+                <div class="project-info">
+                    <h3>Unity Mini Game</h3>
+                    <p>Phát triển game đơn giản trên nền tảng Unity 3D.</p>
+                    <div class="tags">
+                        <span class="tag">Unity</span>
+                        <span class="tag">C#</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="section-title reveal" style="color: white;">
+            <h2>Kết Nối Với Phúc</h2>
+            <div class="bar"></div>
+        </div>
+        <div style="text-align: center;" class="reveal">
+            <p>Email: tranhoangphuc.dev@gmail.com</p>
+            <p>Địa chỉ: TP. Hồ Chí Minh, Việt Nam</p>
+        </div>
+        <div class="footer-copy">
+            © 2026 Trần Hoàng Phúc. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Hiệu ứng gõ chữ (Typed.js)
+        var typed = new Typed('#typed', {
+            strings: ['Trần Hoàng Phúc', 'Backend Developer', 'PHP Enthusiast'],
+            typeSpeed: 60,
+            backSpeed: 30,
+            loop: true
+        });
+
+        // 2. Hiệu ứng thanh Navbar khi cuộn
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('sticky');
+            } else {
+                nav.classList.remove('sticky');
+            }
+        });
+
+        // 3. Hiệu ứng xuất hiện khi cuộn (Scroll Reveal)
+        ScrollReveal().reveal('.reveal', {
+            distance: '50px',
+            duration: 1000,
+            easing: 'ease-in-out',
+            origin: 'bottom',
+            interval: 200
+        });
+    </script>
+</body>
+</html>
